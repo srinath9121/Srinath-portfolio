@@ -1,13 +1,13 @@
 import Link from "next/link";
 import { ArrowLeft } from "@phosphor-icons/react/dist/ssr";
-import { AchievementCard } from "@/components/landing/achievement-card";
+import { AchievementsView } from "@/app/achievements/achievements-view";
 import { Container } from "@/components/container";
 import { achievements } from "@/config/achievements";
 import { createPageMetadata, pageTitle } from "@/lib/metadata";
 
 export const metadata = createPageMetadata({
   title: pageTitle("Achievements"),
-  description: "Academic milestones and achievements from M Srinath Swamy.",
+  description: "Academic milestones, proctored national certifications, and fellowships from M Srinath Swamy.",
   path: "/achievements",
 });
 
@@ -22,30 +22,16 @@ export default function AchievementsPage() {
           <ArrowLeft className="size-4" />
           Back home
         </Link>
-        <h1 className="text-3xl font-bold tracking-tight">Achievements</h1>
-        <p className="mt-3 max-w-xl text-secondary">
-          Awards, research recognitions, and milestones.
-        </p>
+        <div className="flex flex-col gap-2">
+          <h1 className="text-3xl font-bold tracking-tight">Achievements & Credentials</h1>
+          <p className="max-w-xl text-secondary text-sm sm:text-base">
+            National proctored examinations, undergraduate degree milestones, and scholastic honors.
+          </p>
+        </div>
       </Container>
 
       <Container>
-        {achievements.length > 0 ? (
-          <div className="flex flex-col gap-4">
-            {achievements.map((achievement, index) => (
-              <AchievementCard
-                key={achievement.slug}
-                achievement={achievement}
-                showPhoto
-                linkToDetail
-                delay={index * 0.05}
-              />
-            ))}
-          </div>
-        ) : (
-          <div className="rounded-xl border border-dashed border-border bg-muted/20 p-8 text-center text-sm text-secondary">
-            Milestones and achievements will be updated soon.
-          </div>
-        )}
+        <AchievementsView achievements={achievements} />
       </Container>
     </div>
   );

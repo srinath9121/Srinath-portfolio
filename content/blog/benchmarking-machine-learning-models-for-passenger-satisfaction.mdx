@@ -1,0 +1,72 @@
+---
+title: "Benchmarking Machine Learning Models for Passenger Satisfaction: Why Tree Ensembles Dominate Linear Baselines"
+description: "An empirical comparison of Logistic Regression, Random Forests, and XGBoost on 100k+ airline passenger records, exploring SMOTE class balancing and non-linear feature interactions."
+date: "2025-11-20"
+cover: "/assets/blog/photo-1483450388369-9ed95738483c.avif"
+tech: ["Python", "scikit-learn", "XGBoost", "Data Science", "Benchmarking"]
+---
+
+## Overview & Objective
+
+Customer satisfaction modeling in aviation is frequently treated as a simple binary classification problem: will a passenger leave satisfied or dissatisfied? 
+
+However, tabular customer experience data presents subtle practical challenges: high multicollinearity between rating categories, skewed survey response distributions, missing records, and non-linear feature interactions.
+
+In this project, we evaluated multiple machine learning architectures on a benchmark dataset of **103,904 airline passenger records**, comparing linear classifiers, support vector machines, and ensemble methods. Beyond raw metric comparisons, our goal was to identify which operational touchpoints genuinely drive satisfaction.
+
+---
+
+## The Feature Importance Counter-Intuitive Finding
+
+Before training complex models, conventional intuition suggests that **flight delays** (departure and arrival delays in minutes) would be the primary driver of passenger dissatisfaction.
+
+During exploratory data analysis (EDA) and subsequent permutation importance scoring, the empirical evidence pointed to a different reality:
+
+1. **Departure and Arrival Delays Ranked Low:** Across all trained models, flight delays showed surprisingly low feature importance coefficients ($< 0.04$). While extreme delays obviously cause frustration, passengers frequently accept modest delays if ground and digital operations remain smooth.
+2. **The Real Drivers of Satisfaction:**
+   - **Online Boarding:** Consistently the #1 ranking feature across both tree-based importance and SHAP values. Friction in check-in and boarding sets an immediate negative tone for the journey.
+   - **Inflight WiFi Service:** A critical tipping point. High WiFi satisfaction correlated heavily with positive ratings even when other onboard services were rated average.
+   - **Type of Travel:** Business travelers demonstrated significantly higher sensitivity to seat comfort and schedule reliability compared to leisure passengers.
+   - **Inflight Entertainment & Seat Comfort:** Strong secondary drivers that dictate overall sentiment on long-haul segments.
+
+This demonstrates a recurring principle in applied data science: **domain assumptions must always be validated against empirical evidence rather than gut instinct.**
+
+---
+
+## Data Preprocessing & Validation Integrity
+
+To ensure reproducible, leak-free evaluation, we implemented a structured preprocessing pipeline:
+
+### 1. Missing Value Imputation
+The `Arrival Delay in Minutes` feature contained 310 missing records (0.3% of the dataset). Because flight delays correlate strongly with departure delays and flight distance, we applied median imputation grouped by flight distance deciles rather than a simplistic global mean.
+
+### 2. Categorical Encoding
+- **Nominal attributes** (`Gender`, `Customer Type`, `Type of Travel`, `Class`) were encoded using `OneHotEncoder(drop='first')` to prevent dummy variable collinearity.
+- **Survey ratings** (1 to 5 scale across 14 service dimensions) were preserved as ordinal numeric features, allowing tree splits to leverage their natural monotonic scale.
+
+### 3. Scaling & Outlier Robustness
+Continuous features (`Age`, `Flight Distance`, `Departure Delay`, `Arrival Delay`) have long right-tailed distributions. We utilized `RobustScaler`, which scales features using the median and interquartile range (IQR), preventing extreme flight delay outliers from distorting gradient updates.
+
+### 4. SMOTE Applied Inside Cross-Validation
+Class imbalance between satisfied and neutral/dissatisfied passengers was addressed using Synthetic Minority Over-sampling Technique (SMOTE). Crucially, SMOTE was **applied strictly inside each cross-validation fold**. Applying oversampling prior to train/test partitioning is a common beginner error that causes synthetic sample leakage into validation sets.
+
+---
+
+## Benchmark Results
+
+We evaluated five algorithms across 5-fold cross-validation using standard classification metrics:
+
+| Model | Accuracy | Precision | Recall | F1-Score | ROC-AUC | Inference Time / 10k rows |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Logistic Regression** | 87.4% | 0.865 | 0.842 | 0.853 | 0.926 | **~12 ms** |
+| **Support Vector Classifier (RBF)** | 94.1% | 0.948 | 0.916 | 0.932 | 0.962 | ~1,850 ms |
+| **Random Forest (100 trees)** | 95.8% | 0.966 | 0.938 | 0.952 | 0.988 | ~180 ms |
+| **XGBoost (Optimized)** | **96.3%** | **0.969** | **0.945** | **0.957** | **0.991** | **~24 ms** |
+
+---
+
+## Key Takeaways
+
+1. **Why Linear Models Struggle on Survey Data:** Logistic regression achieved reasonable baseline performance (87.4%), but failed to capture interaction effects. For example, a business traveler with poor WiFi is exponentially more likely to leave a negative review than a leisure traveler with the same rating. Linear models cannot capture this without manual interaction terms.
+2. **Support Vector Machines Scalability Bottleneck:** While the RBF kernel handled non-linear boundaries well (94.1%), training scaled as $\mathcal{O}(N^2)$, making hyperparameter grid search computationally prohibitive on 100k+ rows.
+3. **The Dominance of Gradient Boosted Trees:** **XGBoost** delivered the strongest overall performance ($F1 = 0.957$, $\text{ROC-AUC} = 0.991$) while evaluating 10,000 records in just 24 milliseconds. Its histogram-based split finding and native handling of non-linear decision boundaries make it the pragmatic choice for production tabular systems.

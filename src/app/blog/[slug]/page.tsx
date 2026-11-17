@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BlogCover } from "@/components/blog-cover";
@@ -56,12 +57,29 @@ export default async function BlogPostPage({
         />
 
         <header className="mt-8">
-          <p className="text-xs uppercase tracking-wider text-secondary">{post.date}</p>
-          <h1 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">{post.title}</h1>
-          <p className="mt-2 text-sm text-secondary">{heroConfig.name}</p>
+          <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{post.title}</h1>
           <p className="mt-4 text-base leading-relaxed text-secondary sm:text-lg">
             {post.description}
           </p>
+
+          <div className="mt-6 flex items-center justify-between gap-4 rounded-xl border border-border/60 bg-muted/20 p-3.5">
+            <div className="flex items-center gap-3">
+              <Image
+                src={heroConfig.avatar}
+                alt={heroConfig.name}
+                width={40}
+                height={40}
+                className="size-10 rounded-full border border-border/80 object-cover"
+              />
+              <div>
+                <p className="text-sm font-semibold text-foreground">{heroConfig.name}</p>
+                <p className="text-xs text-secondary">
+                  Data Science · AI/ML Engineering
+                </p>
+              </div>
+            </div>
+            <p className="font-mono text-xs text-muted-foreground">{post.date}</p>
+          </div>
         </header>
 
         <article className="prose prose-neutral dark:prose-invert mt-10 max-w-none border-t border-border pt-10">

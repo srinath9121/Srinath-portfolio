@@ -1,8 +1,10 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import { BlogCover } from "@/components/blog-cover";
 import { Container } from "@/components/container";
 import { LiquidGlassCard } from "@/components/ui/liquid-glass";
+import { heroConfig } from "@/config/hero";
 import { getBlogPosts } from "@/lib/mdx";
 import { createPageMetadata, pageTitle } from "@/lib/metadata";
 
@@ -54,6 +56,19 @@ export default async function BlogPage() {
                     <p className="mt-3 text-sm leading-relaxed text-secondary sm:text-base">
                       {post.description}
                     </p>
+
+                    <div className="mt-5 flex items-center gap-2.5 border-t border-border/40 pt-3.5">
+                      <Image
+                        src={heroConfig.avatar}
+                        alt={heroConfig.name}
+                        width={24}
+                        height={24}
+                        className="size-6 rounded-full border border-border/80 object-cover"
+                      />
+                      <span className="text-xs font-medium text-foreground">{heroConfig.name}</span>
+                      <span className="text-xs text-muted-foreground">·</span>
+                      <span className="text-xs text-secondary font-mono">Article</span>
+                    </div>
                   </div>
                 </Link>
               </LiquidGlassCard>

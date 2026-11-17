@@ -21,6 +21,13 @@ function parseDate(value: string | undefined): Date | undefined {
   return Number.isNaN(parsed) ? undefined : new Date(parsed);
 }
 
+function parseYear(year: string): Date | undefined {
+  const match = year.match(/\b(20\d\d)\b/g);
+  if (!match) return undefined;
+  const lastYear = match[match.length - 1];
+  return new Date(`${lastYear}-12-31`);
+}
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [blogPosts, projectPosts] = await Promise.all([
     getBlogPosts(),
@@ -36,7 +43,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const achievementRoutes: MetadataRoute.Sitemap = achievements.map((item) => ({
     url: `${siteConfig.url}/achievements/${item.slug}`,
-    lastModified: new Date(`${item.year}-12-31`),
+    lastModified: parseYear(item.year) ?? new Date(),
     changeFrequency: "yearly",
     priority: 0.6,
   }));

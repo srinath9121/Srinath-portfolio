@@ -2,36 +2,18 @@
 
 import Image from "next/image";
 import { Container } from "@/components/container";
-import { achievements, type Achievement } from "@/config/achievements";
 import { experience, type ExperienceItem } from "@/config/experience";
 
-type FeaturedItem =
-  | {
-      type: "experience";
-      title: string;
-      subtitle: string;
-      period: string;
-      location: string;
-      image: string;
-      details: string[];
-      tech: string[];
-      href: string;
-    }
-  | {
-      type: "achievement";
-      title: string;
-      subtitle: string;
-      period: string;
-      location: string;
-      image: string;
-      details: string[];
-      tech: string[];
-      href: string;
-    };
-
-const achievementTech: Record<string, string[]> = {
-  "sih-2025": ["Python", "React", "TypeScript", "Machine Learning"],
-  "sih-2024": ["Next.js", "React", "TypeScript", "PostgreSQL"],
+type FeaturedItem = {
+  type: "experience";
+  title: string;
+  subtitle: string;
+  period: string;
+  location: string;
+  image: string;
+  details: string[];
+  tech: string[];
+  href: string;
 };
 
 function experienceToFeatured(item: ExperienceItem): FeaturedItem {
@@ -45,20 +27,6 @@ function experienceToFeatured(item: ExperienceItem): FeaturedItem {
     details: item.details ?? [],
     tech: item.tech ?? [],
     href: item.href || "#",
-  };
-}
-
-function achievementToFeatured(item: Achievement): FeaturedItem {
-  return {
-    type: "achievement",
-    title: item.organization,
-    subtitle: item.title,
-    period: item.periodLong,
-    location: "Achievement",
-    image: item.image ?? "/assets/og-image.jpg",
-    details: item.details ?? [],
-    tech: achievementTech[item.slug] ?? [],
-    href: `/achievements/${item.slug}`,
   };
 }
 
@@ -79,7 +47,7 @@ function FeaturedExperienceItem({
           <div className="relative flex h-14 w-28 shrink-0 items-center justify-center rounded-xl border border-border/60 bg-white p-2 shadow-xs dark:bg-white">
             <Image
               src={item.image}
-              alt="UNP Education logo"
+              alt={`${item.title} logo`}
               fill
               sizes="112px"
               className="object-contain p-1"
@@ -133,10 +101,7 @@ function FeaturedExperienceItem({
 }
 
 export function FeaturedExperienceSection() {
-  const featuredItems = [
-    ...experience.map(experienceToFeatured),
-    ...achievements.filter((item) => item.featured).map(achievementToFeatured),
-  ].slice(0, 2);
+  const featuredItems = experience.map(experienceToFeatured);
 
   if (featuredItems.length === 0) {
     return null;

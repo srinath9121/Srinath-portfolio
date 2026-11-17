@@ -1,0 +1,104 @@
+---
+title: "Multimodal Deep Learning for Solar PV Ramp Forecasting: Fusing Sky Imagery with Time Series"
+description: "Why unimodal approaches fall short when predicting sudden solar generation drops, and how a hybrid ResNet-18 + LSTM architecture boosted severe-ramp recall from 47.7% to 80.5%."
+date: "2026-03-12"
+cover: "/assets/blog/photo-1680355065203-43ad84bb6e69.avif"
+tech: ["PyTorch", "ResNet-18", "LSTM", "Computer Vision", "Multimodal Fusion"]
+---
+
+## The Operational Challenge
+
+Modern electrical grids demand continuous equilibrium between power generation and consumption. As utility-scale solar photovoltaic (PV) penetration increases, grid stability becomes acutely sensitive to sudden generation drops known as **solar ramp events**.
+
+When fast-moving cloud formations sweep across large PV installations, generation can plunge by 20% to 50% within minutes. If grid operators do not receive advance warning, thermal peaker plants or battery storage systems cannot ramp up quickly enough to offset the deficit, threatening localized frequency instability.
+
+Advance forecasting 10 to 15 minutes ahead provides an actionable operational window. However, predicting these rapid transients using traditional single-source approaches presents severe limitations.
+
+---
+
+## Why Single-Modality Approaches Fall Short
+
+When forecasting solar generation, machine learning systems typically rely on one of two data sources: historical telemetry or sky cameras. In isolation, both have blind spots:
+
+### 1. Telemetry-Only (ARIMA, LSTM, Gradient Boosted Trees)
+Historical time series of PV power output provide precise measurements of what the installation has generated. However, power output is an **inherently lagging indicator** of atmospheric dynamics. A time-series model can only observe a drop once clouds have already shaded the panels. It possesses zero visibility into approaching cloud cover that is 1 to 2 kilometers upwind.
+
+### 2. Vision-Only (CNNs on All-Sky Imagery)
+Ground-based all-sky cameras capture hemispherical fisheye images of cloud motion, optical density, and solar disc occlusion. While rich in spatial information, imagery alone lacks:
+- The electrical baseline of the system (inverter efficiency, degradation, dirty panels).
+- Recent generation momentum (whether output was already capped due to curtailment or inverter thresholds).
+- The historical inertia of the local power curve.
+
+To forecast 10 minutes ahead reliably, a model must simultaneously understand **what is happening in the sky** and **how the electrical system is currently behaving**.
+
+---
+
+## The Hybrid Multimodal Architecture
+
+To address this challenge, we built a dual-branch neural architecture combining computer vision and temporal sequence modeling, evaluated on the Stanford SKIPPD benchmark dataset.
+
+```
+Fisheye Sky Image (64×64 RGB)   ──► ResNet-18 Backbone      ──┐ (Feature Vector)
+                                                              ├──► Fusion (Dense 256) ──┬──► Regression Head (PV at t+10)
+Historical PV Readings (10×1)   ──► 1-Layer LSTM (64 units) ──┘ (Hidden State)          └──► Classification Head (Ramp Severity)
+```
+
+### 1. Vision Feature Extractor
+A modified **ResNet-18** convolutional network ingests $64 \times 64$ RGB fisheye sky-camera frames. Early convolutional layers capture edge boundaries and cloud contours, while deeper residual blocks encode optical thickness and proximity of cloud masses to the solar disc.
+
+### 2. Temporal Sequence Model
+A single-layer **LSTM** with 64 hidden units ingests the preceding 10 intervals (100 minutes) of normalized PV power readings sampled every 10 minutes. The final hidden state $h_{10}$ captures power inertia and baseline trend.
+
+### 3. Feature Concatenation & Fusion
+The visual feature vector and temporal hidden state are concatenated into a joint representation and projected through a 256-unit dense layer with ReLU activation and dropout for regularization.
+
+### 4. Dual-Head Prediction
+The network branches into two simultaneous targets:
+1. **Continuous Regression Head:** Outputs continuous normalized PV generation at $t + 10$ minutes.
+2. **Classification Head:** Predicts the probability of upcoming ramp severity:
+   - **No-Ramp:** Generation change $< 5\%$
+   - **Moderate Ramp:** Generation drop between $5\%$ and $15\%$
+   - **Severe Ramp:** Generation drop $\ge 15\%$
+
+---
+
+## The Imbalance Pitfall: Why High Accuracy Was Misleading
+
+In our initial baseline model (**V1**), we trained the network using standard cross-entropy loss for classification and Mean Squared Error (MSE) for regression.
+
+On paper, V1 looked acceptable:
+- Overall classification accuracy exceeded 88%.
+- Continuous regression achieved reasonable tracking on clear days.
+
+However, examining class-level metrics revealed a dangerous failure mode. **Severe ramp events represent less than 15% of the total dataset.** The model learned that it could minimize overall loss simply by biasing its predictions toward the majority class ("No-Ramp"). 
+
+When a true severe ramp occurred, the baseline model missed it **52.3% of the time**, achieving a **Severe-Ramp Recall of only 47.7%**. In utility operations, missing a catastrophic generation drop renders the early warning system effectively useless.
+
+---
+
+## V2 Safety-First: Re-engineering the Loss Formulation
+
+To solve this, we implemented the **V2 Safety-First** configuration:
+
+1. **Pretrained Backbone:** Initialized the visual feature extractor with ImageNet weights, accelerating feature convergence on subtle cloud boundaries.
+2. **Class-Balanced Focal Reweighting:** Penalized misclassifications on the Severe class with higher weight multipliers in the loss function, forcing the gradient updates to prioritize boundary discrimination for rare ramp events.
+3. **Physical Boundary Penalties:** Added an explicit penalty for predictions violating physical generation limits (e.g., negative generation or values exceeding clear-sky theoretical ceilings).
+4. **Adaptive Learning Rate:** Implemented `ReduceLROnPlateau` monitoring validation loss, dropping the learning rate when validation loss plateaued.
+
+### Comparative Results
+
+| Metric | V1 — Baseline | V2 — Safety-First |
+| :--- | :---: | :---: |
+| **Severe-Ramp Recall** | **47.7%** | **80.5%** |
+| **PV Forecast $R^2$ (at $t+10$)** | *0.882* | **0.950** |
+| **Severe Class F1-Score** | 0.531 | **0.784** |
+
+By reshaping the objective function to reflect grid reliability rather than unweighted mathematical accuracy, severe ramp recall jumped from **47.7% to 80.5%**, while achieving an $R^2$ of **0.950** on the continuous forecast.
+
+---
+
+## Practical Engineering Lessons
+
+1. **Strict Chronological Data Splitting:** Time-series data must never be evaluated using standard random $K$-fold cross-validation. Cloud formations have spatial and temporal persistence; shuffling frames across train and validation sets causes massive data leakage and misleadingly inflated metrics.
+2. **Loss Alignment with Operational Cost:** In predictive maintenance and grid safety, false negatives are far more dangerous than false positives. Designing loss functions that reflect real-world cost asymmetry is essential.
+3. **Multimodal Synergy:** Vision tells you *what is coming*; telemetry tells you *where you are*. Combining both creates a robust predictor that neither modality can achieve alone.

@@ -6,30 +6,37 @@ import { SectionHeading } from "@/components/section-heading";
 import { achievements } from "@/config/achievements";
 
 export function AchievementsSection({
-  limit,
+  limit = 3,
   showAllLink = false,
 }: {
   limit?: number;
   showAllLink?: boolean;
 }) {
-  const items = limit ? achievements.slice(0, limit) : achievements;
+  const items = limit
+    ? achievements.filter((item) => item.featured).slice(0, limit)
+    : achievements;
 
   return (
     <Container>
       <div className="mb-4 flex items-end justify-between gap-4">
-        <SectionHeading title="Achievements" uppercase className="mb-0" />
+        <div>
+          <SectionHeading title="Achievements & Honors" uppercase className="mb-0" />
+          <p className="mt-1 text-xs text-muted-foreground sm:text-sm">
+            Proctored national examinations and scholastic milestones.
+          </p>
+        </div>
         {showAllLink && (
           <Link
             href="/achievements"
-            className="inline-flex shrink-0 items-center gap-1 text-xs uppercase tracking-wider text-secondary transition-colors hover:text-foreground"
+            className="inline-flex shrink-0 items-center gap-1 font-mono text-xs uppercase tracking-wider text-secondary transition-colors hover:text-foreground"
           >
-            View all
+            View all ({achievements.length})
             <ArrowUpRight className="size-3.5" />
           </Link>
         )}
       </div>
 
-      <div className="flex flex-col gap-3">
+      <div className="flex flex-col gap-4">
         {items.map((achievement, index) => (
           <AchievementCard
             key={achievement.slug}
