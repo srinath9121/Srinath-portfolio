@@ -1,98 +1,42 @@
-# M Srinath Swamy — Personal Portfolio
+# Srinath Swamy — Portfolio
 
-[![Next.js](https://img.shields.io/badge/Next.js-15-black?style=flat-square&logo=next.js)](https://nextjs.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.x-blue?style=flat-square&logo=typescript)](https://www.typescriptlang.org/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-38B2AC?style=flat-square&logo=tailwind-css)](https://tailwindcss.com/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE)
+A personal portfolio and technical showcase for **M Srinath Swamy**, a Data Science student focusing on AI/ML engineering, multimodal research, and practical data systems.
 
-Personal portfolio of **M Srinath Swamy** — Data Science student focused on AI/ML engineering, research, and practical technical systems. Built with Next.js 15, TypeScript, Tailwind CSS v4, and MDX.
+**Live Site:** [srinath-portfolio-five.vercel.app](https://srinath-portfolio-five.vercel.app/)
 
-![Portfolio preview](./public/assets/portfolio-preview.png)
-**Site:** [srinath-portfolio-five.vercel.app](https://srinath-portfolio-five.vercel.app/) · **GitHub:** [@srinath9121](https://github.com/srinath9121) · **Email:** [msrinath9700@gmail.com](mailto:msrinath9700@gmail.com)
+## Purpose
 
----
+The purpose of this project is to provide a clean, fast, and responsive platform to:
+- Showcase machine learning and data science projects with methodology, code, and benchmark writeups.
+- Publish technical blog posts and engineering notes.
+- Present verified academic credentials, proctored national certifications (NPTEL Swayam), and industry fellowships.
+- Provide an interactive digital resume and direct contact channels.
 
+## Tech Stack
 
-## ✨ Features & Highlights
+- **Framework:** Next.js 15 (App Router, React 19)
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS v4
+- **UI & Animations:** Motion, Radix UI, cmdk (Command Palette)
+- **Content:** MDX (`next-mdx-remote`, `gray-matter`, `remark-gfm`)
+- **Icons:** Phosphor Icons
+- **Deployment:** Vercel
 
-- **Hero & Profile** — Dynamic bio, technical focus, and social quick links
-- **Work & Experience** — Timeline of industry internship experience and key projects
-- **Projects Showcase** — Filterable research and engineering projects with live demo and dataset links
-- **About** — Educational background, engineering principles, and core competencies
-- **Blog & Notes** — Research writeups and technical essays
-- **Books & Favourites** — Curated collection of books and media influences
-- **Interactive Command Palette** — Seamless navigation across all pages using `⌘K` / `Ctrl+K`
-- **Aizen Cursor Companion** — Custom 8-directional animated raven companion
-- **Dark / Light Modes** — System-aware fluid theme switcher
-
----
-
-## 🛠️ Tech Stack
-
-| Layer | Tools |
-|---|---|
-| **Framework** | [Next.js 15](https://nextjs.org/) (App Router, React Server Components) |
-| **Language** | [TypeScript](https://www.typescriptlang.org/) |
-| **Styling** | [Tailwind CSS v4](https://tailwindcss.com/) |
-| **UI Components** | Radix UI, [cmdk](https://cmdk.paco.me/) |
-| **Content** | MDX (`gray-matter`, `next-mdx-remote`) |
-| **Icons** | [Phosphor Icons](https://phosphoricons.com/) |
-| **Theme** | `next-themes` |
-
----
-
-## 📁 Repository Structure
-
-```text
-├── public/                 # Static assets, logos, and images
-├── src/
-│   ├── app/                # Next.js App Router (pages and layouts)
-│   ├── components/         # Reusable UI components & landing sections
-│   ├── config/             # Site configuration, project metadata & experiences
-│   │   ├── meta.ts         # SEO and social links
-│   │   ├── projects.ts     # Project details, datasets & demos
-│   │   ├── experience.ts   # Work & internship history
-│   │   ├── education.ts    # Academic background & technical skills
-│   │   └── navigation.ts   # Navbar and command palette definitions
-│   ├── content/            # MDX articles, blog posts, and project writeups
-│   └── lib/                # Utility functions and MDX parsers
-```
-
----
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-- [Node.js](https://nodejs.org/) (v18 or higher recommended)
-- `npm` / `pnpm` / `yarn`
-
-### Installation
+## Local Development
 
 ```bash
+# Clone the repository
 git clone https://github.com/srinath9121/Srinath-portfolio.git
-cd Srinath-portfolio
+
+# Install dependencies
 npm install
-```
 
-### Development
-
-```bash
+# Start the dev server
 npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-### Build & Production
+## License
 
-```bash
-npm run build
-npm start
-```
-
----
-
-## 📄 License & Attribution
-
-Based on the open-source portfolio template by Priyanshu Urmaliya.  
-Licensed under the [MIT License](LICENSE).
+MIT
