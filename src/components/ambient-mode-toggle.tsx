@@ -61,8 +61,10 @@ export function AmbientModeToggle() {
 
   return (
     <div
-      className={`flex flex-col items-end gap-1 transition-all duration-1000 ease-out ${
-        visible ? "translate-x-0 opacity-100" : "pointer-events-none translate-x-6 opacity-0"
+      className={`flex flex-col items-end gap-1 transition-[opacity,transform,visibility] duration-[1500ms] ease-in-out motion-reduce:transition-none motion-reduce:transform-none ${
+        visible
+          ? "visible translate-y-0 opacity-100"
+          : "invisible pointer-events-none translate-y-4 opacity-0"
       }`}
     >
       <div className="flex origin-right scale-75 items-center">
