@@ -52,9 +52,14 @@ export function AmbientModeToggle() {
         {/* @ts-expect-error Custom web component defined by /fruit-studio-ui/toggle.js */}
         <fruit-toggle ref={ref} label="Launch Terminal" />
       </div>
-      <span className="pr-1 font-mono text-[10px] tracking-widest text-secondary uppercase">
-        SWIPE TO OPEN ↗
-      </span>
+      <a
+        href={TERMINAL_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="pr-1 font-mono text-[10px] tracking-widest text-secondary uppercase underline-offset-4 transition-colors hover:text-foreground hover:underline"
+      >
+        LIVE TERMINAL ↗
+      </a>
     </div>
   );
 }
