@@ -15,10 +15,18 @@ export function AmbientModeToggle() {
 
   useEffect(() => {
     setMounted(true);
-    const onScroll = () => setVisible(window.scrollY > 300);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    const target = document.querySelector('[aria-labelledby="currently-building-heading"]');
+    if (!target) {
+      setVisible(false);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => setVisible(entry.isIntersecting),
+      { threshold: 0.15 }
+    );
+    observer.observe(target);
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
@@ -49,10 +57,14 @@ export function AmbientModeToggle() {
     };
   }, [mounted]);
 
-  if (!mounted || !visible) return null;
+  if (!mounted) return null;
 
   return (
-    <div className="flex flex-col items-end gap-1">
+    <div
+      className={`flex flex-col items-end gap-1 transition-all duration-500 ease-out ${
+        visible ? "translate-x-0 opacity-100" : "pointer-events-none translate-x-4 opacity-0"
+      }`}
+    >
       <div className="flex origin-right scale-75 items-center">
         {/* @ts-expect-error Custom web component defined by /fruit-studio-ui/toggle.js */}
         <fruit-toggle ref={ref} label="Launch Terminal" />
