@@ -100,6 +100,9 @@ export const projects: Project[] = [
     description:
       "An institutional-style macroeconomic and market intelligence workstation focused on India, connecting macroeconomic developments, global risk, commodities, market anomalies, transmission pathways, and potential market exposure.",
     tech: ["FastAPI", "React", "SQLite"],
+    website: "https://india-macro-terminal.onrender.com/",
+    demoUrl: "https://india-macro-terminal.onrender.com/",
+    demoLabel: "Live Demo on Render",
     modules: [
       "Market Intelligence",
       "Macro & RBI",
