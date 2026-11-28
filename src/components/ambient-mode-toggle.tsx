@@ -1,0 +1,60 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+
+type FruitToggleElement = HTMLElement & {
+  checked: boolean;
+};
+
+const TERMINAL_URL = "https://india-macro-terminal.onrender.com/";
+
+export function AmbientModeToggle() {
+  const [mounted, setMounted] = useState(false);
+  const ref = useRef<FruitToggleElement | null>(null);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    if (!mounted) return;
+    const el = ref.current;
+    if (!el) return;
+
+    let resetTimer: ReturnType<typeof setTimeout> | undefined;
+
+    const handleChange = () => {
+      const isChecked = Boolean(el.checked);
+      document.documentElement.dataset.ambient = String(isChecked);
+
+      if (isChecked) {
+        window.open(TERMINAL_URL, "_blank", "noopener,noreferrer");
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(() => {
+          el.checked = false;
+          document.documentElement.dataset.ambient = "false";
+        }, 1200);
+      }
+    };
+
+    el.addEventListener("change", handleChange);
+    return () => {
+      clearTimeout(resetTimer);
+      el.removeEventListener("change", handleChange);
+    };
+  }, [mounted]);
+
+  if (!mounted) return null;
+
+  return (
+    <div className="flex flex-col items-end gap-1">
+      <div className="flex origin-right scale-75 items-center">
+        {/* @ts-expect-error Custom web component defined by /fruit-studio-ui/toggle.js */}
+        <fruit-toggle ref={ref} label="Launch Terminal" />
+      </div>
+      <span className="pr-1 font-mono text-[10px] tracking-widest text-secondary uppercase">
+        IMT // LIVE
+      </span>
+    </div>
+  );
+}

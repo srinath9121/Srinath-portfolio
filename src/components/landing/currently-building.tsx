@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
+import { ArrowRight, ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import { Container } from "@/components/container";
 import { LiquidGlassCard } from "@/components/ui/liquid-glass";
 import { getTechIcon } from "@/lib/tech-icons";
@@ -159,7 +159,16 @@ export function CurrentlyBuilding() {
                 </div>
               </div>
 
-              <div className="pt-2 sm:pt-0">
+              <div className="flex flex-wrap items-center gap-2 pt-2 sm:pt-0">
+                <a
+                  href="https://india-macro-terminal.onrender.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-foreground px-3.5 py-2 text-xs font-medium text-background shadow-2xs transition-colors hover:bg-foreground/90"
+                >
+                  <span>Live Terminal</span>
+                  <ArrowUpRight className="size-3.5" />
+                </a>
                 <Link
                   href="/projects/indian-macro-terminal"
                   className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-3.5 py-2 text-xs font-medium text-foreground shadow-2xs transition-colors hover:bg-muted"
