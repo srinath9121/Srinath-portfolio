@@ -10,10 +10,15 @@ const TERMINAL_URL = "https://india-macro-terminal.onrender.com/";
 
 export function AmbientModeToggle() {
   const [mounted, setMounted] = useState(false);
+  const [visible, setVisible] = useState(false);
   const ref = useRef<FruitToggleElement | null>(null);
 
   useEffect(() => {
     setMounted(true);
+    const onScroll = () => setVisible(window.scrollY > 300);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
@@ -44,7 +49,7 @@ export function AmbientModeToggle() {
     };
   }, [mounted]);
 
-  if (!mounted) return null;
+  if (!mounted || !visible) return null;
 
   return (
     <div className="flex flex-col items-end gap-1">
