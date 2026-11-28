@@ -53,7 +53,7 @@ export function AmbientModeToggle() {
         <fruit-toggle ref={ref} label="Launch Terminal" />
       </div>
       <span className="pr-1 font-mono text-[10px] tracking-widest text-secondary uppercase">
-        IMT // LIVE
+        SWIPE TO OPEN ↗
       </span>
     </div>
   );
