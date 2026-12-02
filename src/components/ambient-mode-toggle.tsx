@@ -75,7 +75,9 @@ export function AmbientModeToggle() {
         href={TERMINAL_URL}
         target="_blank"
         rel="noopener noreferrer"
-        className="pr-1 font-mono text-[10px] tracking-widest text-secondary uppercase underline-offset-4 transition-colors hover:text-foreground hover:underline"
+        title="Open Indian Macro Terminal in a new tab"
+        aria-label="Open Indian Macro Terminal in a new tab"
+        className="rounded-sm pr-1 font-mono text-[10px] tracking-widest text-secondary uppercase underline-offset-4 transition-colors hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         LIVE TERMINAL ↗
       </a>
