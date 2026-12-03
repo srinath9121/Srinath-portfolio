@@ -35,7 +35,7 @@ export const projects: Project[] = [
     ],
     datasetUrl: "https://huggingface.co/datasets/srikanthswamym/skippd",
     datasetLabel: "Hugging Face — SKIPPD Dataset",
-    href: "https://github.com/srinath9121/solar-pv-ramp-detection",
+    href: "https://github.com/srinath9121/SOLAR-POWER-RAMP-FORECASTING",
     website: "https://huggingface.co/spaces/srinath44/solar-ramp-detector",
     demoUrl: "https://huggingface.co/spaces/srinath44/solar-ramp-detector",
     demoLabel: "Live Demo on Hugging Face",
