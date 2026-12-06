@@ -10,24 +10,9 @@ const TERMINAL_URL = "https://india-macro-terminal.onrender.com/";
 
 export function AmbientModeToggle() {
   const [mounted, setMounted] = useState(false);
-  const [visible, setVisible] = useState(false);
   const ref = useRef<FruitToggleElement | null>(null);
 
-  useEffect(() => {
-    setMounted(true);
-    const target = document.querySelector('[aria-labelledby="currently-building-heading"]');
-    if (!target) {
-      setVisible(false);
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => setVisible(entry.isIntersecting),
-      { threshold: 0.15 }
-    );
-    observer.observe(target);
-    return () => observer.disconnect();
-  }, []);
+  useEffect(() => setMounted(true), []);
 
   useEffect(() => {
     if (!mounted) return;
@@ -60,14 +45,8 @@ export function AmbientModeToggle() {
   if (!mounted) return null;
 
   return (
-    <div
-      className={`flex flex-col items-end gap-1 transition-[opacity,transform,visibility] duration-[1500ms] ease-in-out motion-reduce:transition-none motion-reduce:transform-none ${
-        visible
-          ? "visible translate-y-0 opacity-100"
-          : "invisible pointer-events-none translate-y-4 opacity-0"
-      }`}
-    >
-      <div className="flex origin-right scale-75 items-center">
+    <div className="flex w-full max-w-72 flex-col items-end gap-2">
+      <div className="w-full aspect-video">
         {/* @ts-expect-error Custom web component defined by /fruit-studio-ui/toggle.js */}
         <fruit-toggle ref={ref} label="Launch Terminal" />
       </div>
