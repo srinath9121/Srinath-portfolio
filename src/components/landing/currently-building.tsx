@@ -26,23 +26,22 @@ export function CurrentlyBuilding() {
         <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="font-mono text-xs uppercase tracking-widest text-primary/80">
-              Active Engineering
+              Project Spotlight
             </p>
             <h2
               id="currently-building-heading"
               className="mt-1 text-3xl font-bold tracking-tight text-foreground sm:text-4xl"
             >
-              Currently Building
+              Selected Project
             </h2>
           </div>
 
           {/* Development Status Indicator */}
           <div className="inline-flex w-fit items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 font-mono text-xs font-medium text-amber-600 dark:border-amber-400/25 dark:bg-amber-400/10 dark:text-amber-300">
             <span className="relative flex size-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber-400 opacity-75" />
               <span className="relative inline-flex size-2 rounded-full bg-amber-500" />
             </span>
-            <span>Under Development</span>
+            <span>Research prototype</span>
           </div>
         </div>
 
@@ -70,10 +69,10 @@ export function CurrentlyBuilding() {
             </div>
             <div className="flex items-center gap-3">
               <span className="hidden font-mono text-[10px] uppercase text-muted-foreground sm:inline-block">
-                STATUS: IN_PROGRESS
+                STATUS: RESEARCH
               </span>
               <span className="rounded bg-background/60 px-1.5 py-0.5 font-mono text-[10px] text-foreground/80 ring-1 ring-border/50">
-                v0.1-DEV
+                SOURCE-LINKED
               </span>
             </div>
           </div>
@@ -91,9 +90,7 @@ export function CurrentlyBuilding() {
 
             {/* Description */}
             <p className="mt-3.5 max-w-3xl text-base leading-relaxed text-secondary sm:text-lg">
-              An institutional-style macroeconomic and market intelligence workstation focused on
-              India, connecting macroeconomic developments, global risk, commodities, market
-              anomalies, transmission pathways, and potential market exposure.
+              An India-focused market research workstation built with React, FastAPI, and SQLite. Its historical RBI brief compares Bank Nifty and Nifty 50 returns using linked RBI and NSE sources.
             </p>
 
             {/* Key Modules Grid */}
@@ -171,7 +168,7 @@ export function CurrentlyBuilding() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 rounded-lg bg-foreground px-3.5 py-2 text-xs font-medium text-background shadow-2xs transition-colors hover:bg-foreground/90"
                 >
-                  <span>Live Terminal</span>
+                  <span>Open Terminal</span>
                   <ArrowUpRight className="size-3.5" />
                 </a>
                 <Link
