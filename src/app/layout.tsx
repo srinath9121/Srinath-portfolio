@@ -5,7 +5,6 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { CommandMenu } from "@/components/command-menu";
 import { CursorPet } from "@/components/cursor-pet";
-import { AmbientModeToggle } from "@/components/ambient-mode-toggle";
 import { ThemeProvider } from "@/components/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { siteConfig } from "@/config/meta";
@@ -53,9 +52,6 @@ export default function RootLayout({
               <div className="pointer-events-none fixed inset-x-0 bottom-0 z-10 h-[60px] bg-gradient-to-t from-background/80 to-transparent [mask-image:linear-gradient(to_top,black_50%,transparent)]" />
               <CommandMenu />
               <CursorPet />
-              <div className="fixed right-6 top-1/2 z-40 hidden -translate-y-1/2 md:block">
-                <AmbientModeToggle />
-              </div>
             </div>
             <Analytics />
           </TooltipProvider>
