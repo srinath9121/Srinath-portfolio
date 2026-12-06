@@ -1,33 +1,21 @@
 ---
 title: "Indian Macro Terminal"
-description: "An institutional-style macroeconomic and market intelligence workstation focused on India, connecting macroeconomic developments, global risk, commodities, market anomalies, transmission pathways, and potential market exposure."
+description: "An India-focused market research workstation built with React, FastAPI, and SQLite. Its historical RBI brief compares Bank Nifty and Nifty 50 returns using linked RBI and NSE sources."
 date: "2026"
-status: "Under Development"
+status: "Research prototype"
 tech: ["FastAPI", "React", "SQLite"]
 ---
 
-> **Development Status:** Currently In Progress / Under Development. A live preview is available at [india-macro-terminal.onrender.com](https://india-macro-terminal.onrender.com/).
+[View source and setup on GitHub](https://github.com/srinath9121/Indian-Macro-Terminal) · [Open the Terminal](https://india-macro-terminal.onrender.com/)
 
-## Project Scope
+## What to try
 
-Indian Macro Terminal is an institutional-style macroeconomic and market intelligence workstation focused on India. The project connects macroeconomic developments, global risk factors, commodity dynamics, market anomalies, transmission pathways, and potential market exposures into a unified analytical surface.
+Open the historical brief for the **7 February 2025 RBI decision**. It compares Bank Nifty and Nifty 50 on the decision day and over the next five trading sessions. Select **View prices and calculation** to see which closing prices were used and reproduce the comparison. The brief describes what happened around the decision; it does not establish what caused the moves.
 
-## Core Modules
+## How it works
 
-The workstation is organized around seven integrated modules:
+A React frontend reads data from a FastAPI backend. SQLite supports local data storage, and selected views can fall back to dated snapshots. The project's [README](https://github.com/srinath9121/Indian-Macro-Terminal#readme) documents how to run it locally and where to inspect the calculation and sector ledger.
 
-1. **Market Intelligence:** Real-time and structural tracking of market movements, liquidity indicators, and cross-asset dynamics.
-2. **Macro & RBI:** Systematic tracking of central bank policy statements, monetary indicators, inflation metrics, and liquidity operations.
-3. **Global Risk:** Monitoring international transmission channels, foreign portfolio flows, exchange rate pressures, and systemic risk indices.
-4. **Commodities:** Analysis of crude oil, industrial metals, and agricultural commodity cycles impacting Indian input costs and fiscal parameters.
-5. **Transmission Analysis:** Tracing policy and macroeconomic shocks through domestic interest rate structures, credit markets, and equity sectors.
-6. **Anomaly Detection:** Algorithmic detection of price dislocations, atypical market behaviors, and divergence between macro indicators and asset pricing.
-7. **AI Investigator:** Context-aware analytical assistant to synthesize research notes, inspect transmission graphs, and query structured economic series.
+## What is not established
 
-## Technology Stack
-
-The terminal utilizes a lightweight, restrained architecture:
-
-- **FastAPI:** High-performance asynchronous API layer serving analytical queries, time-series transformations, and econometric calculations.
-- **React:** Component-based user interface optimized for dense financial and economic information displays.
-- **SQLite:** Embedded, zero-configuration relational database engineered for local analytical caching, time-series partitions, and indicator schemas.
+The sector-reversal study is separate from the historical brief. It records a candidate and a comparison for later evaluation, not a buy or sell signal. A pending observation is not evidence that the strategy works. Check source and freshness labels before interpreting market data.
