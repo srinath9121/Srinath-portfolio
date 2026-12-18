@@ -1,21 +1,15 @@
 ---
 title: "Indian Macro Terminal"
-description: "An India-focused market research workstation built with React, FastAPI, and SQLite. Its historical RBI brief compares Bank Nifty and Nifty 50 returns using linked RBI and NSE sources."
+description: "A dashboard for India’s economy and markets, with official inflation, GDP and RBI rate releases alongside dated NSE closing prices."
 date: "2026"
 status: "Research prototype"
 tech: ["FastAPI", "React", "SQLite"]
 ---
 
-[View source and setup on GitHub](https://github.com/srinath9121/Indian-Macro-Terminal) · [Open the Terminal](https://india-macro-terminal.onrender.com/)
-
 ## What to try
 
-Open the historical brief for the **7 February 2025 RBI decision**. It compares Bank Nifty and Nifty 50 on the decision day and over the next five trading sessions. Select **View prices and calculation** to see which closing prices were used and reproduce the comparison. The brief describes what happened around the decision; it does not establish what caused the moves.
+Open the [February 2025 RBI decision replay](https://india-macro-terminal.onrender.com/macro#policy-replay). It compares Bank Nifty and Nifty 50 on the decision day and over the next five trading sessions, with links to the RBI statement and NSE closing prices. The comparison shows what moved, not what caused it.
 
 ## How it works
 
-A React frontend reads data from a FastAPI backend. SQLite supports local data storage, and selected views can fall back to dated snapshots. The project's [README](https://github.com/srinath9121/Indian-Macro-Terminal#readme) documents how to run it locally and where to inspect the calculation and sector ledger.
-
-## What is not established
-
-The sector-reversal study is separate from the historical brief. It records a candidate and a comparison for later evaluation, not a buy or sell signal. A pending observation is not evidence that the strategy works. Check source and freshness labels before interpreting market data.
+Built with React, FastAPI and SQLite. The economy and market overviews use reviewed releases and saved closing prices. If a newer close is missing, the site shows the last saved date rather than calling it live.

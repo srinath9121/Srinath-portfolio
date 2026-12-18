@@ -7,13 +7,9 @@ import { LiquidGlassCard } from "@/components/ui/liquid-glass";
 import { getTechIcon } from "@/lib/tech-icons";
 
 const MODULES = [
-  { id: "01", name: "Market Intelligence", desc: "Cross-asset tracking & liquidity metrics" },
-  { id: "02", name: "Macro & RBI", desc: "Monetary policy & economic releases" },
-  { id: "03", name: "Global Risk", desc: "Sovereign spreads & currency transmission" },
-  { id: "04", name: "Commodities", desc: "Crude, metals & energy shock propagation" },
-  { id: "05", name: "Transmission Analysis", desc: "Policy rates to credit & market yields" },
-  { id: "06", name: "Anomaly Detection", desc: "Statistical dislocations & macro divergence" },
-  { id: "07", name: "AI Investigator", desc: "Contextual macroeconomic inquiry engine" },
+  { id: "01", name: "Economy releases", desc: "Inflation, GDP and RBI policy rates" },
+  { id: "02", name: "Market closes", desc: "Dated Nifty, Bank Nifty and India VIX closes" },
+  { id: "03", name: "RBI decision replay", desc: "A sourced look at the February 2025 rate cut" },
 ];
 
 const TECH_STACK = ["FastAPI", "React", "SQLite"];
@@ -84,13 +80,13 @@ export function CurrentlyBuilding() {
                 Indian Macro Terminal
               </h3>
               <span className="font-mono text-xs text-muted-foreground">
-                2026 • Macro & Market Intelligence
+                2026 • India’s economy and markets
               </span>
             </div>
 
             {/* Description */}
             <p className="mt-3.5 max-w-3xl text-base leading-relaxed text-secondary sm:text-lg">
-              An India-focused market research workstation built with React, FastAPI, and SQLite. Its historical RBI brief compares Bank Nifty and Nifty 50 returns using linked RBI and NSE sources.
+              A dashboard for India’s economy and markets, with official inflation, GDP and RBI rate releases alongside dated NSE closing prices.
             </p>
 
             {/* Key Modules Grid */}
@@ -100,11 +96,11 @@ export function CurrentlyBuilding() {
                   Key Modules
                 </p>
                 <span className="font-mono text-[11px] text-muted-foreground">
-                  7 Core Subsystems
+                  3 things to explore
                 </span>
               </div>
 
-              <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
                 {MODULES.map((mod) => (
                   <div
                     key={mod.id}
@@ -175,7 +171,7 @@ export function CurrentlyBuilding() {
                   href="/projects/indian-macro-terminal"
                   className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-3.5 py-2 text-xs font-medium text-foreground shadow-2xs transition-colors hover:bg-muted"
                 >
-                  <span>Project Overview & Notes</span>
+                  <span>Project notes</span>
                   <ArrowRight className="size-3.5" />
                 </Link>
               </div>
