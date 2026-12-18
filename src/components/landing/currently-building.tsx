@@ -1,4 +1,3 @@
-import { AmbientModeToggle } from "@/components/ambient-mode-toggle";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
@@ -39,10 +38,6 @@ export function CurrentlyBuilding() {
             </span>
             <span>Research prototype</span>
           </div>
-        </div>
-
-        <div className="mb-4 flex justify-end">
-          <AmbientModeToggle />
         </div>
 
         {/* Terminal Aesthetic Card */}
