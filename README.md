@@ -4,9 +4,9 @@ I use this site to document applied AI and data projects: what I built, how I te
 
 [Live portfolio](https://srinath-portfolio-five.vercel.app/) · [Projects](https://srinath-portfolio-five.vercel.app/projects) · [Engineering notes](https://srinath-portfolio-five.vercel.app/blog) · [Résumé](https://srinath-portfolio-five.vercel.app/resume)
 
-[![The Indian Macro Terminal case study on the live portfolio, showing the research summary, technology stack, and links to the RBI replay](docs/portfolio-case-study.jpg)](https://srinath-portfolio-five.vercel.app/projects/indian-macro-terminal)
+[![The opening screen of Srinath Swamy’s live portfolio, showing the homepage banner and navigation](docs/portfolio-homepage.jpg)](https://srinath-portfolio-five.vercel.app/)
 
-*The live case study: one question to explore, the sources behind it, and the limits of the result.*
+*The opening screen of the live portfolio.*
 
 ## Start with the evidence
 
